@@ -1,9 +1,11 @@
 #pragma once
 #include <QObject>
 #include <QSystemTrayIcon>
+#include <memory>
 
 class QMenu;
 class QAction;
+class SleepInhibitor;
 
 class TrayManager : public QObject {
     Q_OBJECT
@@ -22,5 +24,7 @@ signals:
 private:
     QSystemTrayIcon *m_trayIcon;
     QMenu *m_menu;
+    QAction *m_keepAwakeAction;
     QAction *m_resumeLastCaptureAction;
+    std::unique_ptr<SleepInhibitor> m_sleepInhibitor;
 };

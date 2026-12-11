@@ -35,6 +35,7 @@ void ToolBar::setupLayout() {
     m_penBtn = makeIconButton(":/icons/PenIdle.svg", "Pen (P)");
     m_laserBtn = makeIconButton(":/icons/TraceIdle.svg", "Laser pen (L)");
     m_eraserBtn = makeIconButton(":/icons/EraserIdle.svg", "Eraser (E)");
+    m_newBlankBtn = makeIconButton(":/icons/NewBlank.svg", "New blank page");
     m_colorBtn = makeIconButton(":/icons/Color.svg", "Pen color");
     m_sizeBtn = makeIconButton(":/icons/Size.svg", "Pen size");
     m_clearBtn = makeIconButton(":/icons/CLRALL.svg", "Clear all strokes");
@@ -48,6 +49,7 @@ void ToolBar::setupLayout() {
     layout->addWidget(m_penBtn);
     layout->addWidget(m_laserBtn);
     layout->addWidget(m_eraserBtn);
+    layout->addWidget(m_newBlankBtn);
     layout->addWidget(m_colorBtn);
     layout->addWidget(m_sizeBtn);
     layout->addWidget(m_clearBtn);
@@ -86,6 +88,7 @@ void ToolBar::connectSignals() {
     connect(m_eraserBtn, &QToolButton::clicked, this, [this] {
         m_toolManager->setActiveTool(ActiveTool::Eraser);
     });
+    connect(m_newBlankBtn, &QToolButton::clicked, this, &ToolBar::newBlankRequested);
     connect(m_colorBtn, &QToolButton::clicked, this, [this] {
         m_colorPopup->setCurrentColor(m_toolManager->color());
         m_colorPopup->showAbove(m_colorBtn);

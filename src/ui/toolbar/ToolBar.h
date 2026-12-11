@@ -18,6 +18,7 @@ public:
 signals:
     void minimizeRequested();
     void clearRequested();
+    void newBlankRequested();
     void saveRequested();
 
 protected:
@@ -35,6 +36,7 @@ private:
     QToolButton *m_penBtn = nullptr;
     QToolButton *m_laserBtn = nullptr;
     QToolButton *m_eraserBtn = nullptr;
+    QToolButton *m_newBlankBtn = nullptr;
     QToolButton *m_colorBtn = nullptr;
     QToolButton *m_sizeBtn = nullptr;
     QToolButton *m_clearBtn = nullptr;

@@ -29,6 +29,11 @@ CanvasWindow::CanvasWindow(ToolManager *toolManager, QWidget *parent) : QWidget(
 
     connect(m_toolBar.get(), &ToolBar::minimizeRequested, this, &CanvasWindow::minimizeRequested);
     connect(m_toolBar.get(), &ToolBar::clearRequested, m_canvasWidget, &CanvasWidget::clearStrokes);
+    connect(m_toolBar.get(), &ToolBar::newBlankRequested, this, [this] {
+        m_canvasWidget->clearStrokes();
+        m_canvasWidget->setBackground(QPixmap());
+        m_toolManager->setActiveTool(ActiveTool::Pen);
+    });
     connect(m_toolBar.get(), &ToolBar::saveRequested, this, &CanvasWindow::saveContent);
 
     setupShortcuts();
