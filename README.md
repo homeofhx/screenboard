@@ -6,7 +6,7 @@ A Qt5 cross-platform desktop whiteboard application for capturing a screen and a
 
 ## Build
 
-**Requires:** Qt Widgets, SVG, and C++17 compiler.
+**Requires:** Qt Widgets, SVG, Multimedia, and C++17 compiler.
 
 In Qt Creator, open `ScreenBoard.pro`, then build and run the project.
 

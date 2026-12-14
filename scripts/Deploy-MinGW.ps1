@@ -24,8 +24,9 @@ $releaseDirectory = Split-Path (Resolve-Path -LiteralPath $Executable).Path
 $queue = [Collections.Generic.Queue[string]]::new()
 $queue.Enqueue((Resolve-Path -LiteralPath $Executable).Path)
 
-# PNG support is built into QtGui. SVG icons and native Windows integration require these runtime plugins alongside the application.
+# PNG support is built into QtGui. SVG icons, chime audio, and Windows integration require their runtime plugins.
 $plugins = @{
+    audio = 'qtaudio_windows.dll'
     platforms = 'qwindows.dll'
     iconengines = 'qsvgicon.dll'
     imageformats = 'qsvg.dll'

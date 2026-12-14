@@ -6,6 +6,7 @@
 
 class TrayManager;
 class FloatingButton;
+class FloatingDisplayManager;
 class ScreenshotManager;
 class CanvasWindow;
 class ToolManager;
@@ -24,8 +25,9 @@ private:
     void onMinimizeRequested();
 
 private:
-    TrayManager *m_tray = nullptr;
     std::unique_ptr<FloatingButton> m_floatingBtn;
+    std::unique_ptr<FloatingDisplayManager> m_floatingDisplays;
+    std::unique_ptr<TrayManager> m_tray;
     ScreenshotManager *m_screenshot = nullptr;
     std::unique_ptr<CanvasWindow> m_canvas;
     ToolManager *m_toolManager = nullptr;

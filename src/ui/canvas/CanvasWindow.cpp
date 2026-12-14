@@ -14,6 +14,9 @@
 #include <QScreen>
 #include <QWindow>
 #include <QCloseEvent>
+#ifdef Q_OS_MACOS
+#include "platform/macos/MacWindowUtils.h"
+#endif
 
 CanvasWindow::CanvasWindow(ToolManager *toolManager, QWidget *parent) : QWidget(parent), m_toolManager(toolManager) {
     setWindowFlags(Qt::FramelessWindowHint);
@@ -56,6 +59,7 @@ void CanvasWindow::showOnScreen(QScreen *target) {
     windowHandle()->setScreen(target);
 #ifdef Q_OS_MACOS
     setWindowState(Qt::WindowNoState);
+    MacWindowUtils::disableWindowAnimations(this);
     setGeometry(target->geometry());
     show();
 #else
@@ -106,6 +110,9 @@ void CanvasWindow::showEvent(QShowEvent *event) {
     QTimer::singleShot(0, this, [this] {
         if (!isVisible()) return;
         m_toolBar->positionOnScreen(screen());
+#ifdef Q_OS_MACOS
+        MacWindowUtils::disableWindowAnimations(m_toolBar.get());
+#endif
         m_toolBar->show();
     });
 }
